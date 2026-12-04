@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: pagina(~{::title}, ~{::main})}">
+<head><title>Categoría - Dulce Antojo</title></head>
+<body>
+<main>
+    <div class="row justify-content-center"><div class="col-md-7"><div class="card"><div class="card-body p-4">
+        <h2 class="h4 mb-3" th:text="${categoria.idCategoria == null} ? 'Nueva categoría' : 'Editar categoría'">Categoría</h2>
+        <form th:action="@{/categorias/guardar}" th:object="${categoria}" method="post" novalidate>
+            <input type="hidden" th:field="*{idCategoria}">
+            <div class="mb-3">
+                <label class="form-label" for="nombre">Nombre</label>
+                <input class="form-control" id="nombre" th:field="*{nombre}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{nombre}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="descripcion">Descripción</label>
+                <input class="form-control" id="descripcion" th:field="*{descripcion}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{descripcion}"></div>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="activo" th:field="*{activo}">
+                <label class="form-check-label" for="activo">Activa</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a class="btn btn-link" th:href="@{/categorias}">Cancelar</a>
+        </form>
+    </div></div></div></div>
+</main>
+</body>
+</html>

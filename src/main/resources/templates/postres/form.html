@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: pagina(~{::title}, ~{::main})}">
+<head><title>Postre - Dulce Antojo</title></head>
+<body>
+<main>
+    <div class="row justify-content-center"><div class="col-md-8"><div class="card"><div class="card-body p-4">
+        <h2 class="h4 mb-3" th:text="${postre.idPostre == null} ? 'Nuevo postre' : 'Editar postre'">Postre</h2>
+        <form th:action="@{/postres/guardar}" th:object="${postre}" method="post" novalidate>
+            <input type="hidden" th:field="*{idPostre}">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="nombre">Nombre</label>
+                    <input class="form-control" id="nombre" th:field="*{nombre}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{nombre}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="categoria">Categoría</label>
+                    <select class="form-select" id="categoria" th:field="*{categoria.idCategoria}" th:errorclass="is-invalid">
+                        <option value="">-- Seleccione --</option>
+                        <option th:each="c : ${categorias}" th:value="${c.idCategoria}" th:text="${c.nombre}">Categoría</option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{categoria.idCategoria}"></div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="descripcion">Descripción</label>
+                    <input class="form-control" id="descripcion" th:field="*{descripcion}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{descripcion}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="precio">Precio (₡)</label>
+                    <input type="number" step="0.01" class="form-control" id="precio" th:field="*{precio}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{precio}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="existencias">Existencias</label>
+                    <input type="number" class="form-control" id="existencias" th:field="*{existencias}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{existencias}"></div>
+                </div>
+                <div class="col-12">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="activo" th:field="*{activo}">
+                        <label class="form-check-label" for="activo">Activo (visible en el catálogo)</label>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-4">Guardar</button>
+            <a class="btn btn-link mt-4" th:href="@{/postres}">Cancelar</a>
+        </form>
+    </div></div></div></div>
+</main>
+</body>
+</html>

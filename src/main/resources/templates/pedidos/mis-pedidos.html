@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: pagina(~{::title}, ~{::main})}">
+<head><title>Mis pedidos - Dulce Antojo</title></head>
+<body>
+<main>
+    <h2 class="h3 mb-3">Mis pedidos</h2>
+    <div class="table-responsive card"><table class="table table-hover align-middle mb-0">
+        <thead><tr><th>N.º</th><th>Fecha</th><th>Estado</th><th class="text-end">Total</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="p : ${pedidos}">
+            <td th:text="${p.idPedido}">1</td>
+            <td th:text="${#temporals.format(p.fecha, 'dd/MM/yyyy HH:mm')}">Fecha</td>
+            <td><span class="badge text-bg-info" th:text="${p.estado.etiqueta}">Activo</span></td>
+            <td class="text-end">₡<span th:text="${#numbers.formatDecimal(p.total, 1, 'POINT', 2, 'COMMA')}">0</span></td>
+            <td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/pedidos/{id}(id=${p.idPedido})}">Ver detalle</a></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(pedidos)}"><td colspan="5" class="text-center text-muted">Todavía no ha realizado pedidos.</td></tr>
+        </tbody>
+    </table></div>
+</main>
+</body>
+</html>

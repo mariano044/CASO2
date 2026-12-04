@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: pagina(~{::title}, ~{::main})}">
+<head><title>Parámetro - Dulce Antojo</title></head>
+<body>
+<main>
+    <div class="row justify-content-center"><div class="col-md-7"><div class="card"><div class="card-body p-4">
+        <h2 class="h4 mb-3" th:text="${parametro.idParametro == null} ? 'Nuevo parámetro' : 'Editar parámetro'">Parámetro</h2>
+        <form th:action="@{/parametros/guardar}" th:object="${parametro}" method="post" novalidate>
+            <input type="hidden" th:field="*{idParametro}">
+            <div class="mb-3">
+                <label class="form-label" for="clave">Clave</label>
+                <input class="form-control" id="clave" th:field="*{clave}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{clave}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="valor">Valor</label>
+                <input class="form-control" id="valor" th:field="*{valor}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{valor}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="descripcion">Descripción</label>
+                <input class="form-control" id="descripcion" th:field="*{descripcion}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{descripcion}"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a class="btn btn-link" th:href="@{/parametros}">Cancelar</a>
+        </form>
+    </div></div></div></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: pagina(~{::title}, ~{::main})}">
+<head><title>Inicio - Dulce Antojo</title></head>
+<body>
+<main>
+    <section class="hero p-4 p-md-5 mb-4">
+        <span class="badge etiqueta mb-2" th:text="#{inicio.promo.etiqueta}">Promoción del mes</span>
+        <h2 class="display-5" th:text="#{inicio.promo.titulo}">Promoción</h2>
+        <p class="lead mb-3" th:text="#{inicio.promo.texto}">Texto</p>
+        <a class="btn btn-light btn-lg" th:href="@{/postres/catalogo}">Ver el catálogo</a>
+    </section>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h3 class="h5">Horario</h3>
+                <p class="mb-0">Lunes a sábado<br>8:00 a.m. a 6:00 p.m.<br>Domingos: solo pedidos por encargo.</p>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h3 class="h5">Ubicación</h3>
+                <p class="mb-0">San José, Costa Rica.<br>Entregas a domicilio en el Gran Área Metropolitana.</p>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h3 class="h5">Especialidades</h3>
+                <p class="mb-0">Tortas para celebraciones, galletas y brownies, tartas y cheesecakes, todo elaborado el mismo día.</p>
+            </div></div>
+        </div>
+    </div>
+
+    <h2 class="h4 mb-3" th:if="${not #lists.isEmpty(destacados)}">Nuestros favoritos</h2>
+    <div class="row g-4 mb-4">
+        <div class="col-md-4" th:each="p : ${destacados}">
+            <div class="card h-100"><div class="card-body">
+                <h3 class="h5" th:text="${p.nombre}">Postre</h3>
+                <p class="text-muted" th:text="${p.descripcion}">Descripción</p>
+                <span class="precio">₡<span th:text="${#numbers.formatDecimal(p.precio, 1, 'POINT', 2, 'COMMA')}">0</span></span>
+            </div></div>
+        </div>
+    </div>
+
+    <h2 class="h4 mb-3">Visítenos</h2>
+    <iframe class="mapa"
+            src="https://www.google.com/maps?q=San+Jos%C3%A9,+Costa+Rica&output=embed"
+            title="Ubicación de la pastelería Dulce Antojo" loading="lazy" allowfullscreen></iframe>
+</main>
+</body>
+</html>

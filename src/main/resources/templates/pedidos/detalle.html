@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: pagina(~{::title}, ~{::main})}">
+<head><title>Detalle del pedido - Dulce Antojo</title></head>
+<body>
+<main>
+    <h2 class="h3 mb-1">Pedido #<span th:text="${pedido.idPedido}">1</span></h2>
+    <p class="text-muted">
+        <span th:text="${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}">Fecha</span> ·
+        <span class="badge text-bg-info" th:text="${pedido.estado.etiqueta}">Activo</span>
+    </p>
+    <div class="table-responsive card mb-3"><table class="table align-middle mb-0">
+        <thead><tr><th>Postre</th><th class="text-end">Precio</th><th class="text-end">Cantidad</th><th class="text-end">Subtotal</th></tr></thead>
+        <tbody>
+        <tr th:each="d : ${pedido.detalles}">
+            <td th:text="${d.postre.nombre}">Postre</td>
+            <td class="text-end">₡<span th:text="${#numbers.formatDecimal(d.precioHistorico, 1, 'POINT', 2, 'COMMA')}">0</span></td>
+            <td class="text-end" th:text="${d.cantidad}">1</td>
+            <td class="text-end">₡<span th:text="${#numbers.formatDecimal(d.subtotal, 1, 'POINT', 2, 'COMMA')}">0</span></td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr><td colspan="3" class="text-end">Subtotal</td><td class="text-end">₡<span th:text="${#numbers.formatDecimal(pedido.subtotal, 1, 'POINT', 2, 'COMMA')}">0</span></td></tr>
+        <tr><td colspan="3" class="text-end">Impuesto</td><td class="text-end">₡<span th:text="${#numbers.formatDecimal(pedido.impuesto, 1, 'POINT', 2, 'COMMA')}">0</span></td></tr>
+        <tr><td colspan="3" class="text-end">Envío</td><td class="text-end">₡<span th:text="${#numbers.formatDecimal(pedido.envio, 1, 'POINT', 2, 'COMMA')}">0</span></td></tr>
+        <tr class="precio"><td colspan="3" class="text-end">Total</td><td class="text-end">₡<span th:text="${#numbers.formatDecimal(pedido.total, 1, 'POINT', 2, 'COMMA')}">0</span></td></tr>
+        </tfoot>
+    </table></div>
+    <a class="btn btn-outline-primary" th:href="@{/pedidos/mis-pedidos}">Volver a mis pedidos</a>
+</main>
+</body>
+</html>

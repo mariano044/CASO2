@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: pagina(~{::title}, ~{::main})}">
+<head><title>Reporte de ventas - Dulce Antojo</title></head>
+<body>
+<main>
+    <h2 class="h3 mb-1">Reporte de ventas por postre</h2>
+    <p class="text-muted">Consulta SQL nativa con JOIN y GROUP BY. No incluye pedidos anulados.</p>
+    <div class="table-responsive card"><table class="table table-hover mb-0">
+        <thead><tr><th>Postre</th><th class="text-end">Unidades vendidas</th><th class="text-end">Monto total</th></tr></thead>
+        <tbody>
+        <tr th:each="v : ${ventas}">
+            <td th:text="${v.nombre}">Postre</td>
+            <td class="text-end" th:text="${v.unidades}">0</td>
+            <td class="text-end">₡<span th:text="${#numbers.formatDecimal(v.monto, 1, 'POINT', 2, 'COMMA')}">0</span></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(ventas)}"><td colspan="3" class="text-center text-muted">Aún no hay ventas registradas.</td></tr>
+        </tbody>
+    </table></div>
+</main>
+</body>
+</html>

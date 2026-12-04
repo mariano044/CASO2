@@ -1,0 +1,33 @@
+:root {
+    --crema: #fff6ec;
+    --rosa: #f6c5d0;
+    --frambuesa: #c94f7c;
+    --frambuesa-oscuro: #a83d65;
+    --chocolate: #5b3a29;
+    --caramelo: #d9a066;
+}
+body { background-color: var(--crema); color: var(--chocolate); font-family: "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, .navbar-brand, .encabezado-marca { font-family: Georgia, "Times New Roman", serif; }
+.encabezado { background: linear-gradient(135deg, var(--rosa), var(--crema)); border-bottom: 3px solid var(--caramelo); }
+.encabezado-marca { color: var(--frambuesa); font-size: 2.2rem; font-weight: 700; margin: 0; }
+.encabezado small { color: var(--chocolate); }
+.navbar-pasteleria { background-color: var(--chocolate); }
+.navbar-pasteleria .nav-link, .navbar-pasteleria .navbar-text { color: #fbe9d8; }
+.navbar-pasteleria .nav-link:hover { color: #fff; }
+.btn-primary {
+    --bs-btn-bg: var(--frambuesa); --bs-btn-border-color: var(--frambuesa);
+    --bs-btn-hover-bg: var(--frambuesa-oscuro); --bs-btn-hover-border-color: var(--frambuesa-oscuro);
+    --bs-btn-active-bg: #932f57; --bs-btn-active-border-color: #932f57;
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--frambuesa); --bs-btn-border-color: var(--frambuesa);
+    --bs-btn-hover-bg: var(--frambuesa); --bs-btn-hover-border-color: var(--frambuesa);
+}
+.card { border: 1px solid #f0dcc8; border-radius: 1rem; box-shadow: 0 2px 8px rgba(91, 58, 41, .08); }
+.table thead { background-color: var(--rosa); }
+.precio { color: var(--frambuesa); font-weight: 700; font-size: 1.15rem; }
+.hero { background: linear-gradient(120deg, var(--frambuesa), var(--caramelo)); color: #fff; border-radius: 1.25rem; }
+.hero .etiqueta { background: #fff; color: var(--frambuesa); font-weight: 600; }
+.pie { background-color: var(--chocolate); color: #fbe9d8; }
+.pie a { color: var(--rosa); }
+.mapa { border: 0; width: 100%; min-height: 320px; border-radius: 1rem; }

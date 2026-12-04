@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<header th:fragment="encabezado" class="encabezado py-3">
+    <div class="container d-flex flex-column flex-md-row align-items-md-center justify-content-between">
+        <h1 class="encabezado-marca" th:text="#{app.nombre}">Dulce Antojo</h1>
+        <small class="fst-italic" th:text="#{app.eslogan}">Eslogan</small>
+    </div>
+</header>
+
+<nav th:fragment="barraNavegacion" class="navbar navbar-expand-lg navbar-dark navbar-pasteleria">
+    <div class="container">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/}" th:text="#{nav.inicio}">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/postres/catalogo}" th:text="#{nav.catalogo}">Catálogo</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/consultas/postres}" th:text="#{nav.consultas}">Consultas</a></li>
+
+                <li class="nav-item" sec:authorize="hasRole('CLIENTE')">
+                    <a class="nav-link" th:href="@{/carrito}" th:text="#{nav.carrito}">Carrito</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('CLIENTE')">
+                    <a class="nav-link" th:href="@{/pedidos/mis-pedidos}" th:text="#{nav.mis-pedidos}">Mis pedidos</a>
+                </li>
+
+                <li class="nav-item dropdown" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                       aria-expanded="false" th:text="#{nav.administracion}">Administración</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:href="@{/categorias}" th:text="#{nav.categorias}">Categorías</a></li>
+                        <li><a class="dropdown-item" th:href="@{/postres}" th:text="#{nav.postres}">Postres</a></li>
+                        <li><a class="dropdown-item" th:href="@{/usuarios}" th:text="#{nav.usuarios}">Usuarios</a></li>
+                        <li><a class="dropdown-item" th:href="@{/parametros}" th:text="#{nav.parametros}">Parámetros</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" th:href="@{/consultas/reporte}" th:text="#{nav.reporte}">Reporte</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav align-items-lg-center">
+                <li class="nav-item" sec:authorize="!isAuthenticated()">
+                    <a class="nav-link" th:href="@{/login}" th:text="#{nav.ingresar}">Ingresar</a>
+                </li>
+                <li class="nav-item" sec:authorize="!isAuthenticated()">
+                    <a class="nav-link" th:href="@{/registro}" th:text="#{nav.registrarse}">Registrarse</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <span class="navbar-text me-lg-3">
+                        <span th:text="#{nav.saludo}">Hola,</span>
+                        <strong sec:authentication="name">usuario</strong>
+                    </span>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <form th:action="@{/logout}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-outline-light btn-sm" th:text="#{nav.salir}">Salir</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<footer th:fragment="pieDePagina" class="pie mt-auto py-4">
+    <div class="container text-center small">
+        <p class="mb-1" th:text="#{footer.direccion}">Dirección</p>
+        <p class="mb-1" th:text="#{footer.horario}">Horario</p>
+        <p class="mb-1" th:text="#{footer.contacto}">Contacto</p>
+        <p class="mb-0" th:text="#{footer.derechos}">Derechos</p>
+    </div>
+</footer>
+
+<div th:fragment="mensajes" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100">
+    <div th:if="${exito}" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" th:text="${exito}">Operación exitosa</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+        </div>
+    </div>
+    <div th:if="${error}" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" th:text="${error}">Ocurrió un error</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="modalEliminar" class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="tituloModalEliminar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModalEliminar">Confirmar eliminación</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                ¿Está seguro de que desea eliminar <strong id="nombreEliminar"></strong>? Esta acción no se puede deshacer.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <form id="formEliminar" method="post" th:action="@{/}">
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

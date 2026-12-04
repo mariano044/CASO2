@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: pagina(~{::title}, ~{::main})}">
+<head><title>Acceso denegado - Dulce Antojo</title></head>
+<body>
+<main>
+    <div class="text-center py-5">
+        <h2 class="display-6 text-danger">Acceso denegado</h2>
+        <p class="lead">No tiene permisos para ver esta página.</p>
+        <a class="btn btn-primary" th:href="@{/}">Volver al inicio</a>
+    </div>
+</main>
+</body>
+</html>

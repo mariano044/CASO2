@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: pagina(~{::title}, ~{::main})}">
+<head><title>Categorías - Dulce Antojo</title></head>
+<body>
+<main>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h3 mb-0">Categorías de postre</h2>
+        <a class="btn btn-primary" th:href="@{/categorias/nueva}">Nueva categoría</a>
+    </div>
+    <div class="table-responsive card"><table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Nombre</th><th>Descripción</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+        <tbody>
+        <tr th:each="c : ${categorias}">
+            <td th:text="${c.nombre}">Nombre</td>
+            <td th:text="${c.descripcion}">Descripción</td>
+            <td><span class="badge" th:classappend="${c.activo} ? 'text-bg-success' : 'text-bg-secondary'" th:text="${c.activo} ? 'Activa' : 'Inactiva'">Activa</span></td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-primary" th:href="@{/categorias/editar/{id}(id=${c.idCategoria})}">Editar</a>
+                <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalEliminar"
+                        th:data-accion="@{/categorias/eliminar/{id}(id=${c.idCategoria})}" th:data-nombre="${c.nombre}">Eliminar</button>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(categorias)}"><td colspan="4" class="text-center text-muted">No hay categorías registradas.</td></tr>
+        </tbody>
+    </table></div>
+</main>
+</body>
+</html>
